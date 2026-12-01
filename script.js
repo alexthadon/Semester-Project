@@ -15,26 +15,42 @@ if (budgetButton) {
         let savings = Number(document.querySelector("#savings").value);
         let other = Number(document.querySelector("#other").value);
 
+        let result = document.querySelector("#result");
+
         let expenses = housing + food + transportation +
                        entertainment + savings + other;
 
         let moneyLeft = income - expenses;
-        let result = document.querySelector("#result");
 
         if (income <= 0) {
-            result.textContent = "Please enter your income.";
+
+            result.textContent = "Please enter your monthly income.";
+
+        } else if (
+            housing < 0 || food < 0 || transportation < 0 ||
+            entertainment < 0 || savings < 0 || other < 0
+        ) {
+
+            result.textContent = "Please enter valid expense amounts.";
 
         } else if (moneyLeft > 0) {
-            result.textContent = "You have $" + moneyLeft.toFixed(2) + " left.";
+
+            result.textContent = "You have $" +
+                                 moneyLeft.toFixed(2) + " left!";
 
         } else if (moneyLeft === 0) {
+
             result.textContent = "You used your entire budget.";
 
         } else {
+
             result.textContent = "You are over budget by $" +
                                  Math.abs(moneyLeft).toFixed(2);
+
         }
+
     });
+
 }
 
 
@@ -53,15 +69,19 @@ if (savingsButton) {
         let result = document.querySelector("#savingsResult");
 
         if (goal <= 0) {
+
             result.textContent = "Please enter a valid savings goal.";
 
         } else if (saved < 0 || monthlySave < 0) {
+
             result.textContent = "Please enter amounts that are not negative.";
 
         } else if (saved >= goal) {
+
             result.textContent = "Congratulations! You reached your savings goal!";
 
         } else if (monthlySave <= 0) {
+
             result.textContent = "Enter how much you save each month.";
 
         } else {
@@ -72,6 +92,7 @@ if (savingsButton) {
 
             result.textContent = "You need about " + months +
                                  " months to reach your savings goal!";
+
         }
 
     });
