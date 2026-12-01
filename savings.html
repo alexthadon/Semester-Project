@@ -1,68 +1,126 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Savings - HighMoney Finance</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <h1>HighMoney Finance</h1>
+    <header>
+        <h1>HighMoney <span>Finance</span></h1>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="budget.html">Budget</a>
-        <a href="savings.html">Savings</a>
-        <a href="tips.html">Tips</a>
-    </nav>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="budget.html">Budget</a>
+            <a href="savings.html" class="active">Savings</a>
+            <a href="tips.html">Tips</a>
+        </nav>
+    </header>
 
-    <hr>
+    <main>
 
-    <h2>Savings Goal</h2>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="subtitle">SAVE FOR YOUR FUTURE</p>
 
-    <p>
-        Use this calculator to see how many months it may
-        take to reach your savings goal.
-    </p>
+                <h2>Build Your Savings, One Step at a Time.</h2>
 
-    <label>Savings Goal:</label>
-    <input type="number" id="goal">
+                <p>
+                    Set a savings goal, track your progress,
+                    and find out how long it may take to reach it.
+                </p>
+            </div>
+        </section>
 
-    <br><br>
+        <section class="savings-calculator">
 
-    <label>Money Already Saved:</label>
-    <input type="number" id="saved">
+            <h2>Savings Goal Calculator</h2>
 
-    <br><br>
+            <p>
+                Use this calculator to see how many months it may
+                take to reach your savings goal.
+            </p>
 
-    <label>Money Saved Each Month:</label>
-    <input type="number" id="monthlySave">
+            <div class="calculator-form">
 
-    <br><br>
+                <label for="goal">Savings Goal ($)</label>
+                <input type="number" id="goal" placeholder="Example: 1000" min="0" step="0.01">
 
-    <button onclick="calculateSavings()">Calculate</button>
+                <label for="saved">Money Already Saved ($)</label>
+                <input type="number" id="saved" placeholder="Example: 200" min="0" step="0.01">
 
-    <h2 id="savingsResult"></h2>
+                <label for="monthlySave">Money Saved Each Month ($)</label>
+                <input type="number" id="monthlySave" placeholder="Example: 100" min="0" step="0.01">
 
-    <hr>
+                <button id="savingsButton">Calculate Savings</button>
 
-    <h2>Things You Can Save For</h2>
+                <h3 id="savingsResult"></h3>
 
-    <ul>
-        <li>College</li>
-        <li>A Car</li>
-        <li>Emergency Fund</li>
-        <li>Vacation</li>
-        <li>New Phone</li>
-        <li>New Technology</li>
-        <li>Future Expenses</li>
-    </ul>
+            </div>
 
-    <hr>
+        </section>
+
+        <section class="learning">
+
+            <h2>Things You Can Save For</h2>
+
+            <div class="card-container">
+
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>College</h3>
+                    <p>Save for tuition, books, and school expenses.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🚗</div>
+                    <h3>A Car</h3>
+                    <p>Put money aside for your next vehicle.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏦</div>
+                    <h3>Emergency Fund</h3>
+                    <p>Prepare for unexpected expenses.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✈️</div>
+                    <h3>Vacation</h3>
+                    <p>Save for your next trip or adventure.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>New Phone</h3>
+                    <p>Save toward your next phone upgrade.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Technology</h3>
+                    <p>Save for computers and other devices.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💵</div>
+                    <h3>Future Expenses</h3>
+                    <p>Prepare for upcoming financial responsibilities.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
     <footer>
-        <p>HighMoney Finance © 2026</p>
+        <p>HighMoney Finance © 2026 | Building Better Financial Habits</p>
     </footer>
 
 </body>

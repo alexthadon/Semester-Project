@@ -1,60 +1,79 @@
 
+// BUDGET CALCULATOR
+
 const budgetButton = document.querySelector("#budgetButton");
+
+if (budgetButton) {
+
+    budgetButton.addEventListener("click", function() {
+
+        let income = Number(document.querySelector("#income").value);
+        let housing = Number(document.querySelector("#housing").value);
+        let food = Number(document.querySelector("#food").value);
+        let transportation = Number(document.querySelector("#transportation").value);
+        let entertainment = Number(document.querySelector("#entertainment").value);
+        let savings = Number(document.querySelector("#savings").value);
+        let other = Number(document.querySelector("#other").value);
+
+        let expenses = housing + food + transportation +
+                       entertainment + savings + other;
+
+        let moneyLeft = income - expenses;
+        let result = document.querySelector("#result");
+
+        if (income <= 0) {
+            result.textContent = "Please enter your income.";
+
+        } else if (moneyLeft > 0) {
+            result.textContent = "You have $" + moneyLeft.toFixed(2) + " left.";
+
+        } else if (moneyLeft === 0) {
+            result.textContent = "You used your entire budget.";
+
+        } else {
+            result.textContent = "You are over budget by $" +
+                                 Math.abs(moneyLeft).toFixed(2);
+        }
+    });
+}
+
+
+// SAVINGS CALCULATOR
+
 const savingsButton = document.querySelector("#savingsButton");
 
-budgetButton.addEventListener("click", function() {
+if (savingsButton) {
 
-    let income = Number(document.querySelector("#income").value);
-    let housing = Number(document.querySelector("#housing").value);
-    let food = Number(document.querySelector("#food").value);
-    let transportation = Number(document.querySelector("#transportation").value);
-    let entertainment = Number(document.querySelector("#entertainment").value);
-    let savings = Number(document.querySelector("#savings").value);
-    let other = Number(document.querySelector("#other").value);
+    savingsButton.addEventListener("click", function() {
 
-    let expenses = housing + food + transportation +
-                   entertainment + savings + other;
+        let goal = Number(document.querySelector("#goal").value);
+        let saved = Number(document.querySelector("#saved").value);
+        let monthlySave = Number(document.querySelector("#monthlySave").value);
 
-    let moneyLeft = income - expenses;
-    let result = document.querySelector("#result");
+        let result = document.querySelector("#savingsResult");
 
-    if (income <= 0) {
-        result.textContent = "Please enter your income.";
+        if (goal <= 0) {
+            result.textContent = "Please enter a valid savings goal.";
 
-    } else if (moneyLeft > 0) {
-        result.textContent = "You have $" + moneyLeft.toFixed(2) + " left.";
+        } else if (saved < 0 || monthlySave < 0) {
+            result.textContent = "Please enter amounts that are not negative.";
 
-    } else if (moneyLeft === 0) {
-        result.textContent = "You used your entire budget.";
+        } else if (saved >= goal) {
+            result.textContent = "Congratulations! You reached your savings goal!";
 
-    } else {
-        result.textContent = "You are over budget by $" +
-                             Math.abs(moneyLeft).toFixed(2);
-    }
-});
+        } else if (monthlySave <= 0) {
+            result.textContent = "Enter how much you save each month.";
 
-savingsButton.addEventListener("click", function() {
+        } else {
 
-    let goal = Number(document.querySelector("#goal").value);
-    let saved = Number(document.querySelector("#saved").value);
-    let monthlySave = Number(document.querySelector("#monthlySave").value);
+            let moneyNeeded = goal - saved;
 
-    let result = document.querySelector("#savingsResult");
+            let months = Math.ceil(moneyNeeded / monthlySave);
 
-    if (goal <= 0) {
-        result.textContent = "Please enter a savings goal.";
+            result.textContent = "You need about " + months +
+                                 " months to reach your savings goal!";
+        }
 
-    } else if (saved >= goal) {
-        result.textContent = "You reached your savings goal!";
+    });
 
-    } else if (monthlySave <= 0) {
-        result.textContent = "Enter how much you save each month.";
-
-    } else {
-        let moneyNeeded = goal - saved;
-        let months = Math.ceil(moneyNeeded / monthlySave);
-
-        result.textContent = "You need about " + months +
-                             " months to reach your goal.";
-    }
-});
+}
