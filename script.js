@@ -22,11 +22,14 @@ if (budgetButton) {
 
         let moneyLeft = income - expenses;
 
-        if (income <= 0) {
+        if (!Number.isFinite(income) || income <= 0) {
 
             result.textContent = "Please enter your monthly income.";
 
         } else if (
+            !Number.isFinite(housing) || !Number.isFinite(food) ||
+            !Number.isFinite(transportation) || !Number.isFinite(entertainment) ||
+            !Number.isFinite(savings) || !Number.isFinite(other) ||
             housing < 0 || food < 0 || transportation < 0 ||
             entertainment < 0 || savings < 0 || other < 0
         ) {
@@ -53,7 +56,6 @@ if (budgetButton) {
 
 }
 
-
 // SAVINGS CALCULATOR
 
 const savingsButton = document.querySelector("#savingsButton");
@@ -68,11 +70,14 @@ if (savingsButton) {
 
         let result = document.querySelector("#savingsResult");
 
-        if (goal <= 0) {
+        if (!Number.isFinite(goal) || goal <= 0) {
 
             result.textContent = "Please enter a valid savings goal.";
 
-        } else if (saved < 0 || monthlySave < 0) {
+        } else if (
+            !Number.isFinite(saved) || !Number.isFinite(monthlySave) ||
+            saved < 0 || monthlySave < 0
+        ) {
 
             result.textContent = "Please enter amounts that are not negative.";
 
@@ -96,6 +101,8 @@ if (savingsButton) {
         }
 
     });
+
+}
 
 // CURRENCY CONVERTER
 
@@ -121,35 +128,36 @@ if (convertButton) {
         fetch("https://open.er-api.com/v6/latest/" + fromCurrency)
 
             .then(function(response) {
-                if (!response.ok) {
-                    throw new Error("API request failed.");
-                }
                 return response.json();
             })
 
             .then(function(data) {
 
                 if (data.result !== "success") {
-                    throw new Error("Currency data unavailable.");
+                    throw new Error("Exchange rate unavailable.");
                 }
 
                 let exchangeRate = data.rates[toCurrency];
+
+                if (!exchangeRate) {
+                    throw new Error("Currency not found.");
+                }
+
                 let convertedAmount = amount * exchangeRate;
 
                 result.textContent =
                     amount.toFixed(2) + " " + fromCurrency +
                     " = " + convertedAmount.toFixed(2) +
                     " " + toCurrency;
+
             })
 
             .catch(function(error) {
                 result.textContent =
-                    "Sorry, the conversion could not be completed.";
+                    "Unable to convert currency. Please try again.";
 
                 console.log(error);
             });
 
     });
-}
-
 }
