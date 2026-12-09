@@ -105,6 +105,44 @@
             </a>
         </section>
 
+
+<section class="currency-section">
+    <h2>Currency Converter</h2>
+    <p>Convert money between different currencies.</p>
+
+    <label for="amount">Amount:</label>
+    <input type="number" id="amount" placeholder="Enter amount" min="0">
+
+    <label for="fromCurrency">From:</label>
+    <select id="fromCurrency">
+        <option value="USD">US Dollar (USD)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="GBP">British Pound (GBP)</option>
+        <option value="CAD">Canadian Dollar (CAD)</option>
+        <option value="JPY">Japanese Yen (JPY)</option>
+    </select>
+
+    <label for="toCurrency">To:</label>
+    <select id="toCurrency">
+        <option value="EUR">Euro (EUR)</option>
+        <option value="USD">US Dollar (USD)</option>
+        <option value="GBP">British Pound (GBP)</option>
+        <option value="CAD">Canadian Dollar (CAD)</option>
+        <option value="JPY">Japanese Yen (JPY)</option>
+    </select>
+
+    <button id="convertButton">Convert Money</button>
+
+    <h3 id="conversionResult"></h3>
+
+    <p class="api-credit">
+        Exchange rates provided by
+        <a href="https://www.exchangerate-api.com/"
+           target="_blank">ExchangeRate-API</a>.
+    </p>
+</section>
+
+
     </main>
 
     <footer>

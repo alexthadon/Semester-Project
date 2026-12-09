@@ -251,3 +251,58 @@ footer {
         font-size: 25px;
     }
 }
+
+/* CURRENCY CONVERTER */
+
+.currency-section {
+    background-color: white;
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.currency-section h2 {
+    color: #176b45;
+}
+
+.currency-section label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.currency-section input,
+.currency-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.currency-section button {
+    margin-top: 20px;
+    background-color: #176b45;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.currency-section button:hover {
+    background-color: #104b30;
+}
+
+#conversionResult {
+    margin-top: 20px;
+    color: #176b45;
+}
+
+.api-credit {
+    font-size: 12px;
+    color: #66736a;
+}

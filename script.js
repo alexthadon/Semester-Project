@@ -97,4 +97,59 @@ if (savingsButton) {
 
     });
 
+// CURRENCY CONVERTER
+
+const convertButton = document.querySelector("#convertButton");
+
+if (convertButton) {
+
+    convertButton.addEventListener("click", function() {
+
+        let amount = Number(document.querySelector("#amount").value);
+        let fromCurrency = document.querySelector("#fromCurrency").value;
+        let toCurrency = document.querySelector("#toCurrency").value;
+
+        let result = document.querySelector("#conversionResult");
+
+        if (amount <= 0 || !Number.isFinite(amount)) {
+            result.textContent = "Please enter a valid amount.";
+            return;
+        }
+
+        result.textContent = "Converting...";
+
+        fetch("https://open.er-api.com/v6/latest/" + fromCurrency)
+
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error("API request failed.");
+                }
+                return response.json();
+            })
+
+            .then(function(data) {
+
+                if (data.result !== "success") {
+                    throw new Error("Currency data unavailable.");
+                }
+
+                let exchangeRate = data.rates[toCurrency];
+                let convertedAmount = amount * exchangeRate;
+
+                result.textContent =
+                    amount.toFixed(2) + " " + fromCurrency +
+                    " = " + convertedAmount.toFixed(2) +
+                    " " + toCurrency;
+            })
+
+            .catch(function(error) {
+                result.textContent =
+                    "Sorry, the conversion could not be completed.";
+
+                console.log(error);
+            });
+
+    });
+}
+
 }
